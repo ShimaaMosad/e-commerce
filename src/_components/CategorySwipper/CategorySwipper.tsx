@@ -28,31 +28,16 @@ export default function CategorySwipper({ data }: { data: CategoryType[] }) {
           pauseOnMouseEnter: true,
         }}
         breakpoints={{
-          480: {
-            slidesPerView: 2,
-            spaceBetween: 12,
-          },
-          640: {
-            slidesPerView: 3,
-            spaceBetween: 14,
-          },
-          768: {
-            slidesPerView: 4,
-            spaceBetween: 14,
-          },
-          1024: {
-            slidesPerView: 6,
-            spaceBetween: 16,
-          },
-          1280: {
-            slidesPerView: 7,
-            spaceBetween: 16,
-          },
+          480: { slidesPerView: 2, spaceBetween: 12 },
+          640: { slidesPerView: 3, spaceBetween: 14 },
+          768: { slidesPerView: 4, spaceBetween: 14 },
+          1024: { slidesPerView: 6, spaceBetween: 16 },
+          1280: { slidesPerView: 7, spaceBetween: 16 },
         }}
       >
         {data.map((category) => (
-          <SwiperSlide key={category._id} className="h-auto">
-            <div className="flex flex-col items-center px-1">
+          <SwiperSlide key={category._id}>
+            <div className="flex flex-col items-center">
               <div className="w-full h-[120px] sm:h-[140px] lg:h-[150px] overflow-hidden rounded-lg bg-slate-100 border border-slate-200/70">
                 <Image
                   src={category.image}
@@ -63,10 +48,9 @@ export default function CategorySwipper({ data }: { data: CategoryType[] }) {
                 />
               </div>
 
-              {/* مخفي تماماً على الموبايل، ظاهر في الشاشات المتوسطة والكبيرة */}
               <p
                 title={category.name}
-                className="hidden md:flex mt-2 w-full text-center text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2 min-h-[2.2em] items-center justify-center"
+                className="hidden md:block mt-2 w-full text-center text-xs sm:text-sm font-semibold text-slate-800 truncate"
               >
                 {category.name}
               </p>
