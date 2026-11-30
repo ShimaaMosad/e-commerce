@@ -21,11 +21,10 @@ export default function MainSlider() {
       aria-label="Main promotions"
       className="w-[92%] sm:w-[90%] lg:w-[80%] mx-auto my-4 flex flex-col lg:flex-row gap-3"
     >
-      {/* Main Carousel */}
       <div className="w-full lg:w-3/4 min-w-0">
         <Swiper
-          spaceBetween={0}
           slidesPerView={1}
+          spaceBetween={0}
           loop
           modules={[Autoplay, Pagination]}
           pagination={{ clickable: true }}
@@ -42,24 +41,23 @@ export default function MainSlider() {
                 src={slide.src}
                 alt={slide.alt}
                 priority={index === 0}
-                className="w-full h-[220px] sm:h-[300px] md:h-[360px] lg:h-[400px] object-cover"
+                className="w-full h-[220px] sm:h-[320px] lg:h-[400px] object-cover"
               />
             </SwiperSlide>
           ))}
         </Swiper>
       </div>
 
-      {/* Side Banners */}
       <div className="w-full lg:w-1/4 grid grid-cols-2 lg:grid-cols-1 gap-3">
         <Image
           src={img2}
           alt="Side banner 1"
-          className="w-full h-[140px] sm:h-[180px] lg:h-[194px] object-cover rounded-lg"
+          className="w-full h-[130px] sm:h-[170px] lg:h-[194px] object-cover rounded-lg"
         />
         <Image
           src={img3}
           alt="Side banner 2"
-          className="w-full h-[140px] sm:h-[180px] lg:h-[194px] object-cover rounded-lg"
+          className="w-full h-[130px] sm:h-[170px] lg:h-[194px] object-cover rounded-lg"
         />
       </div>
     </section>
