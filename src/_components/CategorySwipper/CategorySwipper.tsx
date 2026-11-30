@@ -63,9 +63,10 @@ export default function CategorySwipper({ data }: { data: CategoryType[] }) {
                 />
               </div>
 
+              {/* مخفي تماماً على الموبايل، ظاهر في الشاشات المتوسطة والكبيرة */}
               <p
                 title={category.name}
-                className="mt-2 w-full text-center text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2 min-h-[2.2em] flex items-center justify-center"
+                className="hidden md:flex mt-2 w-full text-center text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2 min-h-[2.2em] items-center justify-center"
               >
                 {category.name}
               </p>
