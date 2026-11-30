@@ -1,85 +1,206 @@
-"use client"
-import Link from 'next/link'
-import React, { useContext } from 'react'
-import { signOut, useSession } from "next-auth/react"
+"use client";
+import Link from "next/link";
+import React, { useContext, useState } from "react";
+import { signOut, useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 
-import { CartContext } from '@/src/context/CartContext';
-import { WishlistContext } from '@/src/context/wishlistContext';
+import { CartContext } from "@/src/context/CartContext";
+import { WishlistContext } from "@/src/context/wishlistContext";
 
 export default function Navbar() {
-
+  const [isOpen, setIsOpen] = useState(false);
   const { numberOfCartItem } = useContext(CartContext)!;
   const { numberOfWishlistItem } = useContext(WishlistContext)!;
-  const { data: session } = useSession()
+  const { data: session } = useSession();
+  const pathname = usePathname();
 
   function logout() {
-    signOut({ callbackUrl: "/login" })
+    setIsOpen(false);
+    signOut({ callbackUrl: "/login" });
   }
 
+  const closeMenu = () => setIsOpen(false);
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/products", label: "Products" },
+    { href: "/categories", label: "Categories" },
+    { href: "/brands", label: "Brands" },
+    ...(session
+      ? [
+          { href: "/allorders", label: "Orders" },
+          { href: "/change-password", label: "Update profile" },
+        ]
+      : []),
+  ];
+
   return (
-    <>
-      
-      <nav className='bg-gray-800 text-white'>
-        <div className="container w-full lg:w-[80%] mx-auto p-4 flex flex-col lg:flex-row gap-4 justify-between items-center">
-         
-          <div className="left">
-            <ul className='flex gap-2 lg:gap-6 items-center'>
-              <li className='text-2xl flex'>
-                <Link href="/" className="flex items-center gap-1">
-                  <i className="fa-solid fa-cart-shopping"></i> FreshCart
+    <nav className="bg-gray-800 text-white sticky top-0 z-50 shadow-md">
+      <div className="w-[92%] lg:w-[80%] mx-auto py-3">
+        {/* Top Bar: Brand + Quick Actions + Mobile Toggle */}
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="text-2xl font-semibold flex items-center gap-2 shrink-0"
+          >
+            <i className="fa-solid fa-cart-shopping text-emerald-400"></i>
+            <span>FreshCart</span>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <ul className="hidden lg:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`hover:text-emerald-400 transition-colors ${
+                    pathname === link.href ? "text-emerald-400 font-medium" : ""
+                  }`}
+                >
+                  {link.label}
                 </Link>
               </li>
-              <li><Link href="/">Home</Link></li>
-              {session && (
-                <li>
-                  <Link className='relative' href="/cart">
-                    Cart
-                    {numberOfCartItem > 0 && (
-                      <span className='absolute top-[-10px] end-[-10px] flex size-5 rounded-full justify-center items-center bg-rose-500 text-white font-bold text-xs'>
-                        {numberOfCartItem}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              )}
-              <li><Link href="/products">Products</Link></li>
-              <li><Link href="/categories">Categories</Link></li>
-              <li><Link href="/brands">Brands</Link></li>
-              <li><Link href="/allorders">Orders</Link></li>
-              <li><Link href="/change-password">Update profile</Link></li>
-            </ul>
-          </div>
+            ))}
+          </ul>
 
-     
-          <div className="right">
-            <ul className='flex items-center gap-4'>
+          {/* Right Side (Cart/Wishlist Icons + Desktop Auth + Mobile Hamburger) */}
+          <div className="flex items-center gap-4">
+            {session && (
+              <>
+                <Link
+                  href="/cart"
+                  onClick={closeMenu}
+                  aria-label="Shopping cart"
+                  className="relative hover:text-emerald-400 transition-colors"
+                >
+                  <i className="fa-solid fa-cart-shopping text-xl"></i>
+                  {numberOfCartItem > 0 && (
+                    <span className="absolute -top-2.5 -end-2.5 flex size-5 rounded-full justify-center items-center bg-rose-500 text-white font-bold text-xs">
+                      {numberOfCartItem}
+                    </span>
+                  )}
+                </Link>
+
+                <Link
+                  href="/wishlist"
+                  onClick={closeMenu}
+                  aria-label="Wishlist"
+                  className="relative"
+                >
+                  <i className="fa-solid fa-heart text-xl text-rose-500"></i>
+                  {numberOfWishlistItem > 0 && (
+                    <span className="absolute -top-2.5 -end-2.5 flex size-5 rounded-full justify-center items-center bg-rose-500 text-white font-bold text-xs">
+                      {numberOfWishlistItem}
+                    </span>
+                  )}
+                </Link>
+              </>
+            )}
+
+            {/* Desktop Auth Actions */}
+            <div className="hidden lg:flex items-center gap-4 border-s border-gray-600 ps-4">
               {!session ? (
                 <>
-                  <li><Link href="/register">Register</Link></li>
-                  <li><Link href="/login">Login</Link></li>
+                  <Link href="/login" className="hover:text-emerald-400">
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
+                  >
+                    Register
+                  </Link>
                 </>
               ) : (
                 <>
-                  <li>
-                    <span className='cursor-pointer' onClick={logout}>Signout</span>
-                  </li>
-                  <li>Hi {session.user?.name}</li>
-                  <li>
-                    <Link href="/wishlist" className="relative">
-                      <i className="fa-solid fa-heart text-2xl text-rose-500"></i>
-                      {numberOfWishlistItem > 0 && (
-                        <span className="absolute top-[-15px] end-[-10px] flex size-5 rounded-full justify-center items-center bg-rose-500 text-white font-bold text-xs">
-                          {numberOfWishlistItem}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
+                  <span className="text-sm text-gray-300">
+                    Hi, {session.user?.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="text-sm text-rose-400 hover:text-rose-300 cursor-pointer"
+                  >
+                    Signout
+                  </button>
                 </>
               )}
-            </ul>
+            </div>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={isOpen}
+              className="lg:hidden p-2 rounded-md text-gray-200 hover:bg-gray-700 focus:outline-none"
+            >
+              <i
+                className={`fa-solid ${isOpen ? "fa-xmark" : "fa-bars"} text-xl`}
+              ></i>
+            </button>
           </div>
         </div>
-      </nav>
-    </>
-  )
+
+        {/* Mobile Dropdown Menu */}
+        {isOpen && (
+          <div className="lg:hidden mt-3 pt-3 border-t border-gray-700 flex flex-col gap-3">
+            <ul className="flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={closeMenu}
+                    className={`block py-1.5 px-2 rounded hover:bg-gray-700 ${
+                      pathname === link.href
+                        ? "text-emerald-400 font-medium bg-gray-700/50"
+                        : ""
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-2 border-t border-gray-700 flex flex-col gap-2">
+              {!session ? (
+                <div className="flex gap-3">
+                  <Link
+                    href="/login"
+                    onClick={closeMenu}
+                    className="flex-1 text-center py-2 rounded border border-gray-600 hover:bg-gray-700"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={closeMenu}
+                    className="flex-1 text-center py-2 rounded bg-emerald-500 hover:bg-emerald-600 font-medium"
+                  >
+                    Register
+                  </Link>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between px-2 py-1">
+                  <span className="text-sm text-gray-300">
+                    Hi, {session.user?.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="text-sm text-rose-400 hover:text-rose-300 font-medium cursor-pointer"
+                  >
+                    Signout
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
 }
