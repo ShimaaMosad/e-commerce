@@ -1,0 +1,12 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v1/wishlist
+method: GET
+headers:
+  token: "{{json_web_token_17xm}}"
+body:
+  type: json
+  content: ""
+auth:
+  type: noauth
+settings: {}
+order: 3000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v2/cart/applyCoupon
+method: PUT
+headers:
+  token: "{{token}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "couponName": "{{couponName}}"
+    }
+settings: {}
+order: 6000

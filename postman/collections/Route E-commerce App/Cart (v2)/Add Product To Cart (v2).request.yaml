@@ -1,0 +1,18 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v2/cart
+method: POST
+headers:
+  token: "{{token}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "productId": "{{productId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0l20}}"
+settings: {}
+order: 1000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v2/cart
+method: DELETE
+headers:
+  token: "{{token}}"
+settings: {}
+order: 5000

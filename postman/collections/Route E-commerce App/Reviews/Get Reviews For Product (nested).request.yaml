@@ -1,0 +1,5 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v1/products/{{productId}}/reviews
+method: GET
+settings: {}
+order: 2000

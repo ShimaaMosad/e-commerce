@@ -1,0 +1,38 @@
+$kind: collection
+description: |-
+  **baseUrl:**
+
+  [https://ecommerce.routemisr.com](https://ecommerce.routemisr.com)
+
+  [Route](https://www.facebook.com/Routelearning)
+
+  <img src="https://content.pstmn.io/4c124795-9720-4ea2-863d-acfc879074d9/cm91dGUtbG9nby5wbmc=" alt="Route%20Logo" width="384" height="435">
+variables:
+  - key: baseUrl
+    value: https://route-ecommerce.vercel.app/
+    secret: false
+  - key: URL
+    value: https://route-ecommerce.onrender.com/
+    secret: false
+  - key: json_web_token_13o5
+    secret: true
+  - key: json_web_token_0lcq
+    secret: true
+  - key: json_web_token_07vn
+    secret: true
+  - key: json_web_token_17xm
+    secret: true
+  - key: json_web_token_11up
+    secret: true
+  - key: json_web_token_0l20
+    secret: true
+  - key: json_web_token_0jj7
+    secret: true
+  - key: json_web_token_0303
+    secret: true
+  - key: json_web_token_16yg
+    secret: true
+  - key: json_web_token_0o61
+    secret: true
+  - key: json_web_token_064u
+    secret: true

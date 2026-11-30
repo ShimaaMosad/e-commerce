@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v1/reviews/{{reviewId}}
+method: PUT
+headers:
+  token: "{{token}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "review": "Updated review",
+      "rating": 4
+    }
+settings: {}
+order: 5000

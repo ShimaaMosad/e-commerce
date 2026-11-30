@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete Review (owner/admin)
+url: https://ecommerce.routemisr.com/api/v1/reviews/{{reviewId}}
+method: DELETE
+headers:
+  token: "{{token}}"
+settings: {}
+order: 6000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v1/products/{{productId}}/reviews
+method: POST
+headers:
+  token: "{{token}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "review": "Great product",
+      "rating": 5
+    }
+settings: {}
+order: 1000

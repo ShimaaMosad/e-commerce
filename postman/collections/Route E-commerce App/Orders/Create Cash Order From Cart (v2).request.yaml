@@ -1,0 +1,19 @@
+$kind: http-request
+url: https://ecommerce.routemisr.com/api/v2/orders/{{cartId}}
+method: POST
+headers:
+  token: "{{token}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "shippingAddress": {
+        "details": "Test address",
+        "phone": "01000000000",
+        "city": "Cairo",
+        "postalCode": "12345"
+      }
+    }
+settings: {}
+order: 1000
